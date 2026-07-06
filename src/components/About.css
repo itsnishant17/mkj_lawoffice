@@ -1,0 +1,161 @@
+.about {
+  background: var(--ink);
+  color: var(--text-inv);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+/* ---- Nameplate card ---- */
+.about__card {
+  position: relative;
+  border: 1px solid rgba(201, 161, 92, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 40px 34px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+}
+
+/* corner ticks for a framed, engraved feel */
+.about__card::before,
+.about__card::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--gold);
+}
+.about__card::before {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+}
+.about__card::after {
+  bottom: 12px;
+  right: 12px;
+  border-left: none;
+  border-top: none;
+}
+
+.about__est {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.about__monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 130px;
+  height: 130px;
+  margin: 26px auto 22px;
+  border: 1px solid rgba(231, 211, 172, 0.3);
+  border-radius: 50%;
+}
+
+.about__monogram span {
+  font-family: var(--font-display);
+  font-size: 2.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.about__nameplate strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.about__nameplate > span {
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-inv);
+}
+
+.about__facts {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.about__facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: var(--muted-inv);
+  max-width: 12ch;
+}
+
+.about__facts-key {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* ---- Bio ---- */
+.about__title {
+  color: #fff;
+}
+
+.about__lead {
+  color: var(--muted-inv);
+  font-size: 1.04rem;
+  line-height: 1.7;
+  margin-top: 20px;
+  max-width: 56ch;
+}
+
+.about__points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  margin-top: 30px;
+}
+
+.about__points li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 0.94rem;
+  color: var(--text-inv);
+}
+
+.about__points svg {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+@media (max-width: 860px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+  }
+  .about__card {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .about__points {
+    grid-template-columns: 1fr;
+  }
+  .about__facts {
+    gap: 20px;
+  }
+}

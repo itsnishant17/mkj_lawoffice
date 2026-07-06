@@ -1,0 +1,5 @@
+/* App-level styles are handled per component and in index.css.
+   The root simply flows top-to-bottom. */
+#root {
+  width: 100%;
+}

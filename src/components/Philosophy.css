@@ -1,0 +1,89 @@
+.philosophy {
+  background: var(--ink);
+  color: var(--text-inv);
+  padding-block: clamp(80px, 12vw, 160px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* faint gold ring, a quiet echo of the emblem */
+.philosophy::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -140px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(201, 161, 92, 0.16);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.philosophy::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(201, 161, 92, 0.1);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.philosophy__inner {
+  position: relative;
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.philosophy__eyebrow {
+  color: var(--gold);
+  margin-bottom: 30px;
+}
+
+.philosophy__quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.9rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.philosophy__quote .title-accent {
+  color: var(--gold);
+}
+
+.philosophy__by {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.philosophy__mark {
+  width: 44px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.philosophy__by strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.philosophy__by span {
+  font-size: 0.84rem;
+  color: var(--muted-inv);
+  letter-spacing: 0.02em;
+}

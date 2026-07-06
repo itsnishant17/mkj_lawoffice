@@ -1,0 +1,176 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--text-inv);
+  padding-top: clamp(118px, 14vw, 166px);
+  padding-bottom: clamp(60px, 8vw, 110px);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(82% 72% at 28% 18%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(82% 72% at 28% 18%, #000 0%, transparent 72%);
+}
+
+/* ---- Layout: text left, emblem right ---- */
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-areas:
+    "top    visual"
+    "body   visual";
+  column-gap: clamp(28px, 5vw, 64px);
+  row-gap: 24px;
+  align-items: center;
+}
+
+.hero__top {
+  grid-area: top;
+  align-self: end;
+}
+.hero__body {
+  grid-area: body;
+  align-self: start;
+}
+.hero__visual {
+  grid-area: visual;
+  justify-self: center;
+  align-self: center;
+}
+
+/* ---- Eyebrow (clean gold label with a rule, no pill) ---- */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.hero__eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ---- Title ---- */
+.hero__title {
+  color: #fff;
+  font-size: clamp(2.6rem, 6.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.hero__to {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-soft);
+}
+
+.hero__accent {
+  color: var(--gold);
+}
+
+.hero__title-sub {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1rem, 2.1vw, 1.28rem);
+  letter-spacing: 0;
+  color: var(--muted-inv);
+}
+
+/* ---- Body ---- */
+.hero__lead {
+  max-width: 46ch;
+  color: var(--muted-inv);
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+}
+
+.hero__lead strong {
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+.hero__points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.hero__points li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 0.95rem;
+  color: var(--text-inv);
+}
+
+.hero__points svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 940px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "top"
+      "visual"
+      "body";
+    row-gap: 30px;
+  }
+  .hero__top,
+  .hero__body {
+    align-self: auto;
+  }
+  .hero__visual {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__title {
+    font-size: clamp(2rem, 10.5vw, 2.9rem);
+    overflow-wrap: break-word;
+  }
+  .hero__eyebrow {
+    letter-spacing: 0.16em;
+    font-size: 0.64rem;
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+}
