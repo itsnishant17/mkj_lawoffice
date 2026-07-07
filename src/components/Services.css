@@ -42,6 +42,33 @@
   transform: scaleY(1);
 }
 
+/* 3D tilt + pointer-tracked gold sheen (desktop, motion-friendly only) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+    z-index: 2;
+  }
+
+  .service-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(201, 161, 92, 0.13),
+      transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .service-card:hover::after {
+    opacity: 1;
+  }
+}
+
 .service-card__head {
   display: flex;
   align-items: flex-start;
@@ -94,6 +121,40 @@
   font-size: 0.92rem;
   color: var(--muted);
   line-height: 1.62;
+}
+
+/* whole-card link + visible cue */
+.service-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.service-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.service-card:hover .service-card__more {
+  opacity: 1;
+  transform: none;
+}
+
+.services__more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 46px;
 }
 
 /* Featured card spans two columns and inverts to black — the "yin" dot */

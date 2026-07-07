@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
-import logo from "../assets/logo.png";
+import Logo from "./Logo.jsx";
 import { firm, navLinks } from "../data/siteInfo.js";
 import { IconPhone } from "./Icons.jsx";
 
@@ -28,17 +29,17 @@ const Navbar = () => {
   return (
     <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="navbar__inner container">
-        <a href="#home" className="navbar__brand" aria-label={`${firm.name}, home`}>
-          <img src={logo} alt={firm.name} className="navbar__logo" />
-        </a>
+        <Link to="/" className="navbar__brand" aria-label={`${firm.name}, home`}>
+          <Logo className="navbar__logo" />
+        </Link>
 
         <nav className="navbar__nav" aria-label="Primary">
           <ul className="navbar__links">
             {navLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="navbar__link">
+              <li key={link.to}>
+                <Link to={link.to} className="navbar__link">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -78,10 +79,10 @@ const Navbar = () => {
         >
           <ul>
             {navLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={() => setMenuOpen(false)}>
+              <li key={link.to}>
+                <Link to={link.to} onClick={() => setMenuOpen(false)}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -27,17 +27,16 @@
 }
 
 .navbar__logo {
-  height: 72px;
+  height: 56px;
   width: auto;
-  object-fit: contain;
-  /* Over the dark hero the logo shows as a clean white mark... */
-  filter: brightness(0) invert(1);
-  transition: filter 0.3s ease;
+  /* white wordmark over the dark hero, gold column mark */
+  color: #fff;
+  transition: color 0.3s ease;
 }
 
-/* ...and returns to full colour once the bar turns white on scroll */
+/* dark wordmark once the bar turns white on scroll */
 .navbar--scrolled .navbar__logo {
-  filter: none;
+  color: var(--ink);
 }
 
 .navbar__links {
@@ -189,12 +188,12 @@
 
 @media (max-width: 460px) {
   .navbar__inner {
-    height: 80px;
+    height: 78px;
   }
   .navbar__logo {
-    height: 56px;
+    height: 44px;
   }
   .navbar__drawer {
-    inset: 80px 0 0 0;
+    inset: 78px 0 0 0;
   }
 }

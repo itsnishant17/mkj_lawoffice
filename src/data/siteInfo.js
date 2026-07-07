@@ -17,9 +17,9 @@ export const firm = {
 };
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Practice", href: "#services" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "Process", to: "/#process" },
+  { label: "About", to: "/#about" },
+  { label: "Contact", to: "/#contact" },
 ];

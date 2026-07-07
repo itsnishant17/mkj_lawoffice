@@ -1,7 +1,9 @@
+import { Link } from "react-router-dom";
 import "./Services.css";
-import { services } from "../data/services.js";
-import Reveal from "./Reveal.jsx";
+import ServicesGrid from "./ServicesGrid.jsx";
+import { IconArrow } from "./Icons.jsx";
 
+/* Home-page practice areas section, backed by the shared grid. */
 const Services = () => {
   return (
     <section className="services section" id="services">
@@ -18,28 +20,13 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="services__grid">
-          {services.map((service, i) => {
-            const Icon = service.icon;
-            const no = String(i + 1).padStart(2, "0");
-            return (
-              <Reveal
-                key={service.title}
-                delay={(i % 4) * 60}
-                className={`service-card ${service.featured ? "service-card--featured" : ""}`}
-              >
-                <div className="service-card__head">
-                  <div className="service-card__icon">
-                    <Icon width={24} height={24} />
-                  </div>
-                  <span className="service-card__no">{no}</span>
-                </div>
-                <span className="service-card__tag">{service.tag}</span>
-                <h3 className="service-card__title">{service.title}</h3>
-                <p className="service-card__desc">{service.desc}</p>
-              </Reveal>
-            );
-          })}
+        <ServicesGrid />
+
+        <div className="services__more-wrap">
+          <Link to="/services" className="btn btn--ink">
+            Explore All Services
+            <IconArrow width={18} height={18} />
+          </Link>
         </div>
       </div>
     </section>

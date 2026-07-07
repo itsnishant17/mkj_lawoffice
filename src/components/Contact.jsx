@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./Contact.css";
 import Reveal from "./Reveal.jsx";
+import Logo from "./Logo.jsx";
 import { firm } from "../data/siteInfo.js";
 import { IconPhone, IconPin, IconClock, IconArrow } from "./Icons.jsx";
 
@@ -52,7 +53,7 @@ const Contact = () => {
         <div className="contact__grid">
           {/* Details / info panel */}
           <Reveal className="contact__info">
-            <h3 className="contact__info-title">{firm.name}</h3>
+            <Logo className="contact__logo" />
             <p className="contact__info-sub">{firm.tagline}</p>
 
             <ul className="contact__list">

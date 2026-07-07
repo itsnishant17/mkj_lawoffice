@@ -1,32 +1,75 @@
 .emblem {
-  width: clamp(168px, 38vw, 280px);
+  width: clamp(180px, 40vw, 290px);
   height: auto;
   display: block;
 }
 
 .emblem__line,
+.emblem__thin,
+.emblem__faint,
 .emblem__gold,
-.emblem__col {
+.emblem__ray {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .emblem__line {
-  stroke: rgba(242, 240, 234, 0.78);
-  stroke-width: 2;
+  stroke: rgba(242, 240, 234, 0.82);
+  stroke-width: 2.4;
 }
 
-.emblem__col {
-  stroke: rgba(242, 240, 234, 0.82);
-  stroke-width: 3.2;
+.emblem__thin {
+  stroke: rgba(242, 240, 234, 0.55);
+  stroke-width: 1.8;
+}
+
+.emblem__faint {
+  stroke: rgba(242, 240, 234, 0.22);
+  stroke-width: 2.4;
 }
 
 .emblem__gold {
   stroke: var(--gold);
-  stroke-width: 2.2;
+  stroke-width: 2.4;
+}
+
+.emblem__ray {
+  stroke: var(--gold-soft);
 }
 
 .emblem__dot {
   fill: var(--gold);
+  stroke: none;
+}
+
+/* The sunlight breathes, slowly */
+.emblem__sun {
+  animation: emblem-breathe 6.5s ease-in-out infinite;
+}
+
+.emblem__rays {
+  animation: emblem-breathe 6.5s ease-in-out -3.25s infinite;
+}
+
+.emblem__shafts {
+  animation: emblem-breathe 9s ease-in-out infinite;
+}
+
+@keyframes emblem-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem__sun,
+  .emblem__rays,
+  .emblem__shafts {
+    animation: none;
+  }
 }

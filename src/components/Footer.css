@@ -1,6 +1,28 @@
 .footer {
   background: var(--ink);
   color: var(--muted-inv);
+  overflow: hidden;
+}
+
+/* Giant outlined nameplate, an editorial signature above the legal bar */
+.footer__watermark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 12.5vw, 10.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  padding: 18px 0 30px;
+  color: rgba(242, 240, 234, 0.05);
+}
+
+@supports (-webkit-text-stroke: 1px #fff) {
+  .footer__watermark {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(242, 240, 234, 0.1);
+  }
 }
 
 .footer__inner {
@@ -11,12 +33,10 @@
 }
 
 .footer__logo {
-  height: 92px;
+  height: 74px;
   width: auto;
-  /* the logo is dark on transparent, so lift it onto a light chip */
-  background: var(--paper);
-  padding: 16px 22px;
-  border-radius: 14px;
+  /* light wordmark on the dark footer, gold column mark */
+  color: var(--text-inv);
 }
 
 .footer__blurb {
@@ -77,6 +97,11 @@
 .footer__col a:hover {
   color: var(--gold-soft);
   padding-left: 4px;
+}
+
+.footer__all-link {
+  color: var(--gold);
+  font-weight: 600;
 }
 
 .footer__disclaimer {

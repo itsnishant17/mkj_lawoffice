@@ -1,0 +1,36 @@
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.crumbs a {
+  color: var(--muted-inv);
+  transition: color 0.2s ease;
+}
+
+.crumbs a:hover {
+  color: var(--gold-soft);
+}
+
+.crumbs span[aria-current] {
+  color: var(--gold);
+}
+
+.crumbs__sep {
+  color: var(--ink-line);
+}

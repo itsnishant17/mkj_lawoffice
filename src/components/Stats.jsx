@@ -1,24 +1,37 @@
 import "./Stats.css";
 import Reveal from "./Reveal.jsx";
+import useCountUp from "../hooks/useCountUp.js";
 
-const stats = [
-  { value: "27+", label: "Years in Property Law" },
-  { value: "DDA · L&DO", label: "Freehold Conversions" },
-  { value: "INA", label: "Chamber at Vikas Sadan" },
-  { value: "2", label: "Direct Contact Lines" },
-];
+const Experience = () => {
+  const [ref, value] = useCountUp(27);
+  return (
+    <span ref={ref} className="stats__value">
+      {value}+
+    </span>
+  );
+};
 
 const Stats = () => {
   return (
     <section className="stats">
       <div className="container">
         <Reveal className="stats__grid">
-          {stats.map((s) => (
-            <div className="stats__item" key={s.label}>
-              <span className="stats__value">{s.value}</span>
-              <span className="stats__label">{s.label}</span>
-            </div>
-          ))}
+          <div className="stats__item">
+            <Experience />
+            <span className="stats__label">Years in Property Law</span>
+          </div>
+          <div className="stats__item">
+            <span className="stats__value">DDA · L&amp;DO</span>
+            <span className="stats__label">Freehold Conversions</span>
+          </div>
+          <div className="stats__item">
+            <span className="stats__value">Vikas Sadan</span>
+            <span className="stats__label">Chambers at INA, New Delhi</span>
+          </div>
+          <div className="stats__item">
+            <span className="stats__value">Mon – Sat</span>
+            <span className="stats__label">Open 10:00 AM – 7:00 PM</span>
+          </div>
         </Reveal>
       </div>
     </section>

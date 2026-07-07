@@ -20,6 +20,14 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
 }
 
+/* Gentle 3D response to the pointer */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about__card:hover {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg));
+  }
+}
+
 /* corner ticks for a framed, engraved feel */
 .about__card::before,
 .about__card::after {

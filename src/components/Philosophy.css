@@ -61,6 +61,25 @@
   color: var(--gold);
 }
 
+/* Words surface one by one as the section enters view */
+.philosophy .pw {
+  display: inline-block;
+  opacity: 0.15;
+  transition: opacity 0.45s ease;
+  transition-delay: calc(var(--i, 0) * 30ms);
+}
+
+.philosophy .is-visible .pw {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .philosophy .pw {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 .philosophy__by {
   display: inline-flex;
   align-items: center;

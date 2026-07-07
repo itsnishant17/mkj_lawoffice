@@ -9,37 +9,62 @@ const points = [
   "Advised by the advocate directly",
 ];
 
+/* Feed normalized pointer position to CSS as --hx/--hy for the 3D parallax. */
+const trackPointer = (e) => {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--hx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+  el.style.setProperty("--hy", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+};
+
 const Hero = () => {
   const [phoneA] = firm.phones;
 
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" onMouseMove={trackPointer}>
       <div className="hero__bg" aria-hidden="true">
         <span className="hero__grid" />
       </div>
 
       <div className="hero__inner container">
         <div className="hero__top">
-          <span className="hero__eyebrow">{firm.tagline}</span>
+          <span className="hero__eyebrow hero__rise" style={{ "--i": 0 }}>
+            {firm.tagline}
+          </span>
           <h1 className="hero__title">
-            Leasehold <span className="hero__to">to</span>{" "}
-            <span className="hero__accent">Freehold</span>
-            <span className="hero__title-sub">Convert your property, legally.</span>
+            <span className="hero__w" style={{ "--i": 1 }}>
+              Leasehold
+            </span>{" "}
+            <span className="hero__w hero__to" style={{ "--i": 2 }}>
+              to
+            </span>{" "}
+            <span className="hero__w hero__accent" style={{ "--i": 3 }}>
+              Freehold
+            </span>
+            <span className="hero__title-sub hero__rise" style={{ "--i": 4 }}>
+              Convert your property, legally.
+            </span>
           </h1>
         </div>
 
-        <div className="hero__visual">
-          <LegalEmblem />
+        <div className="hero__visual hero__rise" style={{ "--i": 3 }}>
+          <div className="hero__depth">
+            <span className="hero__ring hero__ring--a" />
+            <span className="hero__ring hero__ring--b" />
+            <div className="hero__tilt">
+              <LegalEmblem />
+            </div>
+          </div>
         </div>
 
         <div className="hero__body">
-          <p className="hero__lead">
+          <p className="hero__lead hero__rise" style={{ "--i": 5 }}>
             Considered counsel for property owners across Delhi on conversion,
             deeds, title and inheritance, guided by{" "}
             <strong>{firm.experienceYears} years</strong> at the bar.
           </p>
 
-          <ul className="hero__points">
+          <ul className="hero__points hero__rise" style={{ "--i": 6 }}>
             {points.map((p) => (
               <li key={p}>
                 <IconCheck width={16} height={16} />
@@ -48,7 +73,7 @@ const Hero = () => {
             ))}
           </ul>
 
-          <div className="hero__actions">
+          <div className="hero__actions hero__rise" style={{ "--i": 7 }}>
             <a href="#contact" className="btn btn--light">
               Book a Consultation
               <IconArrow width={18} height={18} />

@@ -1,0 +1,98 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.preloader--exit {
+  transform: translateY(-100%);
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.preloader--exit .preloader__inner {
+  opacity: 0;
+  transform: translateY(-22px);
+}
+
+.preloader__mark {
+  width: 62px;
+  height: auto;
+  opacity: 0;
+  transform: scale(0.85);
+  animation: pre-pop 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s forwards;
+}
+
+.preloader__mark path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.preloader__name {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: #fff;
+  opacity: 0;
+  animation: pre-fade 0.6s ease 0.35s forwards;
+}
+
+.preloader__sub {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: pre-fade 0.6s ease 0.5s forwards;
+}
+
+.preloader__bar {
+  width: 140px;
+  height: 1px;
+  margin-top: 22px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.preloader__bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: pre-bar 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+
+@keyframes pre-pop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pre-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pre-bar {
+  to {
+    transform: scaleX(1);
+  }
+}

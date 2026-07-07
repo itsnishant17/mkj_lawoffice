@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import "./Footer.css";
-import logo from "../assets/logo.png";
+import Logo from "./Logo.jsx";
 import { firm, navLinks } from "../data/siteInfo.js";
 import { services } from "../data/services.js";
 import { IconPhone, IconPin } from "./Icons.jsx";
@@ -11,7 +12,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <img src={logo} alt={firm.name} className="footer__logo" />
+          <Logo className="footer__logo" />
           <p className="footer__blurb">
             Advocate and legal consultant for property law in New Delhi.
             Counsel on leasehold-to-freehold conversion, registration, deeds
@@ -33,8 +34,8 @@ const Footer = () => {
           <h4>Navigate</h4>
           <ul>
             {navLinks.map((l) => (
-              <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+              <li key={l.to}>
+                <Link to={l.to}>{l.label}</Link>
               </li>
             ))}
           </ul>
@@ -44,10 +45,15 @@ const Footer = () => {
           <h4>Practice Areas</h4>
           <ul>
             {services.slice(0, 6).map((s) => (
-              <li key={s.title}>
-                <a href="#services">{s.title}</a>
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`}>{s.title}</Link>
               </li>
             ))}
+            <li>
+              <Link to="/services" className="footer__all-link">
+                All services
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
@@ -60,6 +66,10 @@ const Footer = () => {
           reliance you place on the information here is at your own discretion.
           Contacting the firm does not create an advocate–client relationship.
         </p>
+      </div>
+
+      <div className="footer__watermark" aria-hidden="true">
+        MKJ &amp; Advocates
       </div>
 
       <div className="footer__bar">

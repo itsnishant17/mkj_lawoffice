@@ -2,6 +2,7 @@ import "./About.css";
 import Reveal from "./Reveal.jsx";
 import { firm } from "../data/siteInfo.js";
 import { IconCheck } from "./Icons.jsx";
+import { tiltMove, tiltReset } from "../hooks/tilt.js";
 
 const points = [
   "Focused on property and conveyancing law",
@@ -15,7 +16,7 @@ const About = () => {
     <section className="about section" id="about">
       <div className="container about__inner">
         {/* Nameplate — stands in for a portrait until a photograph is added */}
-        <Reveal className="about__card">
+        <Reveal className="about__card" onMouseMove={tiltMove} onMouseLeave={tiltReset}>
           <span className="about__est">Est. Property Law Practice</span>
           <div className="about__monogram">
             <span>MKJ</span>

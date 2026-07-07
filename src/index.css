@@ -278,3 +278,42 @@ h4 {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/* ---------- Atmosphere ---------- */
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Fine film grain over everything — makes flat blacks feel printed */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor active (set by the Cursor component on capable devices) */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Scrollbar tuned to the monochrome theme */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a42;
+  border-radius: 6px;
+  border: 2px solid var(--ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+}
