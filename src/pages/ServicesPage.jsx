@@ -2,44 +2,18 @@ import { Link } from "react-router-dom";
 import "./ServicePages.css";
 import Seo from "../components/Seo.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
-import { breadcrumbJsonLd } from "../data/schema.js";
 import ServicesGrid from "../components/ServicesGrid.jsx";
 import Reveal from "../components/Reveal.jsx";
-import { services } from "../data/services.js";
 import { firm } from "../data/siteInfo.js";
+import { pageSeo } from "../seo/index.js";
 import { IconArrow, IconPhone } from "../components/Icons.jsx";
 
-const crumbs = [
-  { label: "Home", to: "/" },
-  { label: "Services", to: "/services" },
-];
-
 const ServicesPage = () => {
-  const origin =
-    typeof window !== "undefined" && window.location
-      ? window.location.origin
-      : "";
-
-  const itemListJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Property Law Services in New Delhi",
-    itemListElement: services.map((s, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: s.title,
-      url: `${origin}/services/${s.slug}`,
-    })),
-  };
+  const { crumbs, ...seo } = pageSeo.services;
 
   return (
     <>
-      <Seo
-        title="Property Law Services in Delhi | Mukesh Kumar Jha & Advocates"
-        description="Eleven property law services under one chamber in New Delhi: leasehold to freehold conversion, registration, mutation, deeds, wills, title search and DDA matters."
-        path="/services"
-        jsonLd={[breadcrumbJsonLd(crumbs), itemListJsonLd]}
-      />
+      <Seo {...seo} />
 
       <header className="page-head">
         <div className="container">

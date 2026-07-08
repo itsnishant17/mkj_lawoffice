@@ -1,41 +1,58 @@
 .emblem {
-  width: clamp(180px, 40vw, 290px);
+  width: clamp(184px, 41vw, 300px);
   height: auto;
   display: block;
+  overflow: visible;
 }
 
 .emblem__line,
-.emblem__thin,
+.emblem__frame,
+.emblem__ink,
 .emblem__faint,
 .emblem__gold,
-.emblem__ray {
+.emblem__stamp,
+.emblem__stamp2 {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .emblem__line {
-  stroke: rgba(242, 240, 234, 0.82);
-  stroke-width: 2.4;
+  stroke: rgba(242, 240, 234, 0.72);
+  stroke-width: 2.2;
 }
 
-.emblem__thin {
-  stroke: rgba(242, 240, 234, 0.55);
-  stroke-width: 1.8;
+.emblem__frame {
+  stroke: rgba(242, 240, 234, 0.34);
+  stroke-width: 1.1;
+}
+
+.emblem__ink {
+  stroke: rgba(242, 240, 234, 0.4);
+  stroke-width: 1.3;
 }
 
 .emblem__faint {
-  stroke: rgba(242, 240, 234, 0.22);
-  stroke-width: 2.4;
+  stroke: rgba(242, 240, 234, 0.16);
+  stroke-width: 2;
 }
 
 .emblem__gold {
   stroke: var(--gold);
-  stroke-width: 2.4;
+  stroke-width: 2.2;
 }
 
-.emblem__ray {
-  stroke: var(--gold-soft);
+/* stamp impressions in gold ink */
+.emblem__stamp {
+  stroke: var(--gold);
+  stroke-width: 1.7;
+  opacity: 0.82;
+}
+
+.emblem__stamp2 {
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  opacity: 0.62;
 }
 
 .emblem__dot {
@@ -43,33 +60,27 @@
   stroke: none;
 }
 
-/* The sunlight breathes, slowly */
-.emblem__sun {
-  animation: emblem-breathe 6.5s ease-in-out infinite;
+/* The sunlight breathes, slowly and gently */
+.emblem__light {
+  transform-box: fill-box;
+  transform-origin: 90% 8%;
+  animation: emblem-sun 7s ease-in-out infinite;
 }
 
-.emblem__rays {
-  animation: emblem-breathe 6.5s ease-in-out -3.25s infinite;
-}
-
-.emblem__shafts {
-  animation: emblem-breathe 9s ease-in-out infinite;
-}
-
-@keyframes emblem-breathe {
+@keyframes emblem-sun {
   0%,
   100% {
-    opacity: 0.72;
+    opacity: 0.78;
+    transform: scale(0.99);
   }
   50% {
     opacity: 1;
+    transform: scale(1.03);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .emblem__sun,
-  .emblem__rays,
-  .emblem__shafts {
+  .emblem__light {
     animation: none;
   }
 }

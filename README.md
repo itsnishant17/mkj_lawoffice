@@ -60,19 +60,47 @@ React Router serves three route groups:
 | `/services` | Practice-area index |
 | `/services/<slug>` | Eleven dedicated service pages |
 
-Each page renders its own `<title>`, meta description, canonical URL, Open
-Graph tags and JSON-LD (`LegalService`, `BreadcrumbList`, `FAQPage`) via
-`src/components/Seo.jsx` — React 19 hoists these into `<head>`. Long-form
-page content lives beside each service in `src/data/services.js`.
+### The SEO layer — `src/seo/`
 
-Before production:
+All search-optimisation lives in one folder so it is easy to audit and tune:
 
-1. Replace `REPLACE-WITH-YOUR-DOMAIN` in `public/sitemap.xml` and
-   `public/robots.txt` with the live domain.
-2. Configure your host to serve `index.html` for unknown paths (SPA
-   fallback), e.g. Netlify `_redirects` or Vercel rewrites, so deep links
-   like `/services/property-mutation` load directly.
-3. Validate rich results at search.google.com/test/rich-results.
+```
+src/seo/
+├── site.js       # single source of truth: domain, NAP, geo, hours, areaServed,
+│                 #   locale, OG image, sameAs — plus absUrl() for canonicals
+├── keywords.js   # target keyword clusters per page and per service
+│                 #   (flagship: "leasehold to freehold conversion in Delhi")
+├── schema.js     # JSON-LD builders: LegalService+Attorney (one @id entity),
+│                 #   WebSite, BreadcrumbList, Service, FAQPage, ItemList,
+│                 #   OfferCatalog
+├── pages.js      # per-page SEO config (home, services) + buildServiceSeo()
+└── index.js      # barrel export → import { pageSeo, buildServiceSeo } from "../seo"
+```
+
+`src/components/Seo.jsx` consumes these and renders `<title>`, description,
+**keywords**, robots, canonical, **hreflang (en-in)**, Open Graph + Twitter
+cards (with the `public/og-cover.png` share image) and every JSON-LD block —
+React 19 hoists them into `<head>`. Long-form service copy and per-page SEO
+titles/descriptions live in `src/data/services.js`.
+
+**Fill these before launch** (all flagged `TODO` in `src/seo/site.js`):
+
+1. `SITE.url` → the live https domain (drives canonicals + schema `@id`).
+2. `SITE.geo` → exact chamber coordinates from Google Maps.
+3. `SITE.sameAs` → Google Business Profile, JustDial, LinkedIn, etc.
+4. `SITE.email` → public chamber email (optional).
+5. Replace `REPLACE-WITH-YOUR-DOMAIN` in `public/sitemap.xml` and
+   `public/robots.txt`.
+
+**Off-site (the biggest lever for local ranking):** create and verify a
+**Google Business Profile** at the chamber address with the identical NAP,
+gather client reviews, and get listed in Indian legal directories. On-page
+schema supports rankings; the Business Profile + reviews largely drive the
+local pack.
+
+Then: configure SPA fallback on your host (Netlify `_redirects` / Vercel
+rewrites) so deep links load directly, and validate at
+search.google.com/test/rich-results.
 
 ## Editing content
 

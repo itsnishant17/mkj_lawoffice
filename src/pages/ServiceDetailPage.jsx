@@ -2,10 +2,10 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import "./ServicePages.css";
 import Seo from "../components/Seo.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
-import { breadcrumbJsonLd } from "../data/schema.js";
 import Reveal from "../components/Reveal.jsx";
 import { services, getService } from "../data/services.js";
 import { firm } from "../data/siteInfo.js";
+import { buildServiceSeo } from "../seo/index.js";
 import { IconArrow, IconPhone, IconCheck, IconClock } from "../components/Icons.jsx";
 
 const ServiceDetailPage = () => {
@@ -20,63 +20,15 @@ const ServiceDetailPage = () => {
   const next = services[(index + 1) % services.length];
   const related = [1, 2, 3].map((k) => services[(index + k) % services.length]);
   const { page } = service;
-  const path = `/services/${service.slug}`;
 
-  const origin =
-    typeof window !== "undefined" && window.location
-      ? window.location.origin
-      : "";
-
-  const crumbs = [
-    { label: "Home", to: "/" },
-    { label: "Services", to: "/services" },
-    { label: service.title },
-  ];
-
-  const legalServiceJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LegalService",
-    name: `${service.title} | ${firm.name}`,
-    description: service.seo.description,
-    url: origin + path,
-    telephone: firm.phones[0].tel,
-    areaServed: "Delhi NCR, India",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: firm.address.line1,
-      addressLocality: "New Delhi",
-      postalCode: "110023",
-      addressCountry: "IN",
-    },
-    openingHours: "Mo-Sa 10:00-19:00",
-    provider: {
-      "@type": "Attorney",
-      name: firm.advocate,
-    },
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: page.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
+  const { crumbs, ...seo } = buildServiceSeo(service);
 
   const whats = `Enquiry: ${service.title}. I would like to discuss my matter.`;
   const waHref = `https://wa.me/${firm.phones[0].tel.replace("+", "")}?text=${encodeURIComponent(whats)}`;
 
   return (
     <>
-      <Seo
-        title={service.seo.title}
-        description={service.seo.description}
-        path={path}
-        type="article"
-        jsonLd={[breadcrumbJsonLd(crumbs), legalServiceJsonLd, faqJsonLd]}
-      />
+      <Seo {...seo} />
 
       <header className="page-head page-head--detail">
         <div className="container page-head__grid">
