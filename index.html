@@ -8,6 +8,12 @@
          each page component (React 19 hoists them into <head>). -->
     <meta name="theme-color" content="#0d0d10" />
 
+    <!-- Local/geo targeting (New Delhi) -->
+    <meta name="geo.region" content="IN-DL" />
+    <meta name="geo.placename" content="New Delhi" />
+    <meta name="geo.position" content="28.5735;77.2082" />
+    <meta name="ICBM" content="28.5735, 77.2082" />
+
     <!-- Fonts (graceful fallback to system fonts if offline) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +22,9 @@
       rel="stylesheet"
     />
 
-    <title>Mukesh Kumar Jha &amp; Advocates | Property Law Experts, New Delhi</title>
+    <!-- Title, description, canonical and JSON-LD are provided per route by
+         src/components/Seo.jsx (React 19 hoists them into <head>). No static
+         <title> here, so pre-rendered pages don't end up with a duplicate. -->
   </head>
   <body>
     <div id="root"></div>

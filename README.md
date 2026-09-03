@@ -92,15 +92,53 @@ titles/descriptions live in `src/data/services.js`.
 5. Replace `REPLACE-WITH-YOUR-DOMAIN` in `public/sitemap.xml` and
    `public/robots.txt`.
 
-**Off-site (the biggest lever for local ranking):** create and verify a
-**Google Business Profile** at the chamber address with the identical NAP,
-gather client reviews, and get listed in Indian legal directories. On-page
-schema supports rankings; the Business Profile + reviews largely drive the
-local pack.
+### Static pre-rendering (SSG)
 
-Then: configure SPA fallback on your host (Netlify `_redirects` / Vercel
-rewrites) so deep links load directly, and validate at
-search.google.com/test/rich-results.
+Because this is a JavaScript SPA, `npm run build` alone ships an almost-empty
+`<div id="root">` that only fills in after the browser runs JS. To give
+crawlers and social scrapers real HTML per URL, build with pre-rendering:
+
+```bash
+npm run build:static
+# or, with the live domain baked into canonicals/sitemap:
+SITE_URL=https://yourdomain.com npm run build:static
+```
+
+`scripts/prerender.mjs` serves the build, loads every route in headless
+Chrome/Edge, and writes the fully-rendered HTML (title, meta, visible content
+and JSON-LD included) to `dist/<route>/index.html`, then regenerates
+`sitemap.xml` + `robots.txt` with the real domain and today's date. It needs
+Chrome or Edge (`CHROME_PATH=…` to point at it); if none is present the SPA
+still works via the fallback config and the step is skipped. **Deploy the
+`dist/` folder produced by `build:static`.**
+
+Host fallback for deep links is already configured: `public/_redirects`
+(Netlify) and `vercel.json` (Vercel).
+
+### The off-site checklist — this is what actually ranks you locally
+
+On-page SEO (all done above) makes you *eligible*. For a query like
+"freehold in Delhi", Google's local pack is driven mostly off-site. In rough
+order of impact:
+
+1. **Google Business Profile** — create and verify it at the chamber address
+   with the *identical* name, address and phone (NAP) used on this site.
+   Choose the right categories (e.g. "Legal services", "Property lawyer").
+   This is the single biggest lever for local visibility.
+2. **Reviews** — steadily gather genuine Google reviews from clients. Volume,
+   recency and replies all matter.
+3. **Citations / directories** — list the firm with the same NAP on JustDial,
+   Sulekha, IndiaMART, Lawrato, Justia/legal directories and the local bar
+   association. Consistency across listings reinforces the entity.
+4. **Backlinks** — a few quality links (local news, legal blogs, directory
+   profiles) build authority.
+5. **Fresh content** — publish occasional articles (e.g. "DDA freehold
+   conversion charges explained") as new `/services` or blog pages; each new
+   page is another way to rank for a long-tail query.
+6. Submit `sitemap.xml` in **Google Search Console** and **Bing Webmaster
+   Tools**, then monitor which queries you appear for.
+
+Finally, validate structured data at search.google.com/test/rich-results.
 
 ## Editing content
 

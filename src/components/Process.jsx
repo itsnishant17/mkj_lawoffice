@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Process.css";
 import Reveal from "./Reveal.jsx";
 import { IconArrow } from "./Icons.jsx";
@@ -40,7 +41,11 @@ const Process = () => {
           </div>
           <p className="process__intro">
             A structured process, conducted by the advocate, so you always know
-            which stage your conversion has reached.
+            which stage your conversion has reached. Read the full{" "}
+            <Link className="process__link" to="/services/leasehold-to-freehold-conversion">
+              leasehold to freehold conversion guide
+            </Link>
+            .
           </p>
         </div>
 
