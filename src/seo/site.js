@@ -22,7 +22,7 @@ export const SITE = {
   locale: "en_IN",
 
   description:
-    "Property law chambers in New Delhi led by Advocate Mukesh Kumar Jha, with 27+ years at the bar. Leasehold to freehold conversion (DDA, L&DO), registration, mutation, deeds, wills and title verification.",
+    "Property law chambers in New Delhi led by Advocate Mukesh Kumar Jha, with 27+ years at the bar. Documentation, registration, succession, DDA and L&DO matters, title verification and property disputes.",
 
   phones: firm.phones,
   // TODO: add the chamber's public email if you want it in structured data.

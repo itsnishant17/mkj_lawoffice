@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import "./Footer.css";
 import Logo from "./Logo.jsx";
 import { firm, navLinks } from "../data/siteInfo.js";
-import { services } from "../data/services.js";
+import { areasOfPractice } from "../data/areasOfPractice.js";
 import { IconPhone, IconPin } from "./Icons.jsx";
 
 const Footer = () => {
@@ -15,8 +15,8 @@ const Footer = () => {
           <Logo className="footer__logo" />
           <p className="footer__blurb">
             Advocate and legal consultant for property law in New Delhi.
-            Counsel on leasehold-to-freehold conversion, registration, deeds
-            and inheritance.
+            Documentation, registration, succession, DDA and L&DO matters,
+            title verification and property disputes.
           </p>
           <div className="footer__contact">
             <a href={`tel:${firm.phones[0].tel}`}>
@@ -42,17 +42,32 @@ const Footer = () => {
         </div>
 
         <div className="footer__col">
-          <h4>Practice Areas</h4>
+          <h4>Areas of Practice</h4>
           <ul>
-            {services.slice(0, 6).map((s) => (
-              <li key={s.slug}>
-                <Link to={`/services/${s.slug}`}>{s.title}</Link>
-              </li>
-            ))}
+            {areasOfPractice
+              .filter((a) => a.slug !== "property-law")
+              .slice(0, 6)
+              .map((a) => (
+                <li key={a.slug}>
+                  <Link to={`/areas-of-practice/${a.slug}`}>{a.title}</Link>
+                </li>
+              ))}
             <li>
-              <Link to="/services" className="footer__all-link">
-                All services
+              <Link to="/areas-of-practice" className="footer__all-link">
+                All areas of practice
               </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="footer__col">
+          <h4>Resources</h4>
+          <ul>
+            <li>
+              <Link to="/property-guides">Property Guides</Link>
+            </li>
+            <li>
+              <Link to="/government-updates">Government Updates</Link>
             </li>
           </ul>
         </div>

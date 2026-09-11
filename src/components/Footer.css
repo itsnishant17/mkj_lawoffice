@@ -27,7 +27,7 @@
 
 .footer__inner {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-template-columns: 1.5fr 0.9fr 0.9fr 0.9fr;
   gap: 40px;
   padding-block: clamp(52px, 7vw, 84px) 40px;
 }
@@ -134,10 +134,16 @@
 
 @media (max-width: 780px) {
   .footer__inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
   }
   .footer__brand {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
   }
 }
 

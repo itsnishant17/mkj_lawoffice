@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace REPLACE-WITH-YOUR-DOMAIN with the live domain before production -->
+<!-- Replace REPLACE-WITH-YOUR-DOMAIN with the live domain before production.
+     This static copy is a fallback for a plain `vite build`; `npm run
+     build:static` regenerates dist/sitemap.xml from the actual data files. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/</loc><priority>1.0</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services</loc><priority>0.9</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/leasehold-to-freehold-conversion</loc><priority>0.9</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/property-registration</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/property-mutation</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/deed-drafting</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/power-of-attorney</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/legal-heir-succession-certificate</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/will-drafting-inheritance</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/title-search-legal-opinion</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/stamp-duty-valuation</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/certified-copies</loc><priority>0.8</priority></url>
-  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/services/dda-documentation-regularization</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/about</loc><priority>0.9</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/contact</loc><priority>0.9</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice</loc><priority>0.9</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/property-law</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/property-documentation</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/property-registration</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/property-succession</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/wills-inheritance</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/dda-property-matters</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/ldo-property-matters</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/property-verification</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/areas-of-practice/property-disputes</loc><priority>0.8</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/property-guides</loc><priority>0.9</priority></url>
+  <url><loc>https://REPLACE-WITH-YOUR-DOMAIN/government-updates</loc><priority>0.9</priority></url>
 </urlset>

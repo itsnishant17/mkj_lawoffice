@@ -39,13 +39,31 @@ try {
 }
 const DOMAIN = (domain || "https://REPLACE-WITH-YOUR-DOMAIN").replace(/\/+$/, "");
 
-/* ---- routes: home + services index + every service slug ---- */
-const servicesSrc = readFileSync(
-  new URL("../src/data/services.js", import.meta.url),
-  "utf8"
-);
-const slugs = [...servicesSrc.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
-const routes = ["/", "/services", ...slugs.map((s) => `/services/${s}`)];
+/* ---- routes: static pages + every slug from each content data file ---- */
+const slugsFrom = (relPath) => {
+  const src = readFileSync(new URL(relPath, import.meta.url), "utf8");
+  return [...src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+};
+
+const areaSlugs = slugsFrom("../src/data/areasOfPractice.js");
+const guideSlugs = slugsFrom("../src/data/guides.js");
+const updateSlugs = slugsFrom("../src/data/governmentUpdates.js");
+
+const INDEX_ROUTES = [
+  "/",
+  "/about",
+  "/contact",
+  "/areas-of-practice",
+  "/property-guides",
+  "/government-updates",
+];
+
+const routes = [
+  ...INDEX_ROUTES,
+  ...areaSlugs.map((s) => `/areas-of-practice/${s}`),
+  ...guideSlugs.map((s) => `/property-guides/${s}`),
+  ...updateSlugs.map((s) => `/government-updates/${s}`),
+];
 
 /* ---- locate a Chromium-based browser ---- */
 function findBrowser() {
@@ -153,7 +171,7 @@ function writeSeoFiles() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = routes
     .map((r) => {
-      const priority = r === "/" ? "1.0" : r === "/services" ? "0.9" : "0.8";
+      const priority = r === "/" ? "1.0" : INDEX_ROUTES.includes(r) ? "0.9" : "0.8";
       return `  <url><loc>${DOMAIN}${r}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`;
     })
     .join("\n");

@@ -2,5 +2,63 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/services", "destination": "/areas-of-practice", "permanent": true },
+    {
+      "source": "/services/leasehold-to-freehold-conversion",
+      "destination": "/property-guides/leasehold-to-freehold-delhi",
+      "permanent": true
+    },
+    {
+      "source": "/services/property-registration",
+      "destination": "/areas-of-practice/property-registration",
+      "permanent": true
+    },
+    {
+      "source": "/services/property-mutation",
+      "destination": "/areas-of-practice/property-succession",
+      "permanent": true
+    },
+    {
+      "source": "/services/deed-drafting",
+      "destination": "/areas-of-practice/property-documentation",
+      "permanent": true
+    },
+    {
+      "source": "/services/power-of-attorney",
+      "destination": "/areas-of-practice/property-documentation",
+      "permanent": true
+    },
+    {
+      "source": "/services/legal-heir-succession-certificate",
+      "destination": "/areas-of-practice/property-succession",
+      "permanent": true
+    },
+    {
+      "source": "/services/will-drafting-inheritance",
+      "destination": "/areas-of-practice/wills-inheritance",
+      "permanent": true
+    },
+    {
+      "source": "/services/title-search-legal-opinion",
+      "destination": "/areas-of-practice/property-verification",
+      "permanent": true
+    },
+    {
+      "source": "/services/stamp-duty-valuation",
+      "destination": "/areas-of-practice/property-registration",
+      "permanent": true
+    },
+    {
+      "source": "/services/certified-copies",
+      "destination": "/areas-of-practice/property-verification",
+      "permanent": true
+    },
+    {
+      "source": "/services/dda-documentation-regularization",
+      "destination": "/areas-of-practice/dda-property-matters",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

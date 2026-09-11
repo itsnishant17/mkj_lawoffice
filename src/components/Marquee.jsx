@@ -1,14 +1,14 @@
 import "./Marquee.css";
 
 const items = [
-  "Leasehold to Freehold",
+  "Property Documentation",
   "Registration",
-  "Mutation",
-  "Deed Drafting",
-  "Title Search",
-  "Wills & Succession",
-  "Stamp Duty",
+  "Succession & Mutation",
+  "Wills & Inheritance",
   "DDA Matters",
+  "L&DO Matters",
+  "Title Verification",
+  "Property Disputes",
 ];
 
 /* Infinite ticker of outlined practice areas — content is decorative,

@@ -5,7 +5,7 @@ import Logo from "./Logo.jsx";
 import { firm } from "../data/siteInfo.js";
 import { IconPhone, IconPin, IconClock, IconArrow } from "./Icons.jsx";
 
-const initialForm = { name: "", phone: "", service: "", message: "" };
+const initialForm = { name: "", phone: "", email: "", service: "", message: "" };
 
 const Contact = () => {
   const [form, setForm] = useState(initialForm);
@@ -24,7 +24,8 @@ const Contact = () => {
       `Enquiry for ${firm.name}`,
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
-      form.service && `Service: ${form.service}`,
+      form.email && `Email: ${form.email}`,
+      form.service && `Subject: ${form.service}`,
       form.message && `Message: ${form.message}`,
     ]
       .filter(Boolean)
@@ -135,21 +136,34 @@ const Contact = () => {
               </div>
 
               <div className="field">
-                <label htmlFor="service">Service required</label>
+                <label htmlFor="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div className="field">
+                <label htmlFor="service">Subject</label>
                 <select
                   id="service"
                   name="service"
                   value={form.service}
                   onChange={handleChange}
                 >
-                  <option value="">Select a service</option>
-                  <option>Leasehold to Freehold Conversion</option>
-                  <option>Property Registration & Mutation</option>
-                  <option>Deed Drafting (Sale / Lease / Gift)</option>
-                  <option>Power of Attorney (GPA / SPA)</option>
-                  <option>Title Search & Legal Opinion</option>
-                  <option>Stamp Duty & Registry</option>
-                  <option>Will & Inheritance</option>
+                  <option value="">Select the area of your matter</option>
+                  <option>Property Documentation</option>
+                  <option>Property Registration</option>
+                  <option>Property Succession</option>
+                  <option>Wills & Inheritance</option>
+                  <option>DDA Property Matters</option>
+                  <option>L&DO Property Matters</option>
+                  <option>Property Verification</option>
+                  <option>Property Disputes</option>
                   <option>Other property matter</option>
                 </select>
               </div>

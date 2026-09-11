@@ -4,8 +4,8 @@ import { IconPhone, IconArrow, IconCheck } from "./Icons.jsx";
 import LegalEmblem from "./LegalEmblem.jsx";
 
 const points = [
-  "DDA & L&DO conversions",
-  "Clear-title conveyancing",
+  "DDA & L&DO property matters",
+  "Property documentation & registration",
   "Advised by the advocate directly",
 ];
 
@@ -33,16 +33,16 @@ const Hero = () => {
           </span>
           <h1 className="hero__title">
             <span className="hero__w" style={{ "--i": 1 }}>
-              Leasehold
+              Property Law
             </span>{" "}
             <span className="hero__w hero__to" style={{ "--i": 2 }}>
-              to
+              in
             </span>{" "}
             <span className="hero__w hero__accent" style={{ "--i": 3 }}>
-              Freehold
+              Delhi
             </span>
             <span className="hero__title-sub hero__rise" style={{ "--i": 4 }}>
-              Convert your property, legally.
+              Property matters, handled with clarity.
             </span>
           </h1>
         </div>
@@ -59,9 +59,9 @@ const Hero = () => {
 
         <div className="hero__body">
           <p className="hero__lead hero__rise" style={{ "--i": 5 }}>
-            Considered counsel for property owners across Delhi on conversion,
-            deeds, title and inheritance, guided by{" "}
-            <strong>{firm.experienceYears} years</strong> at the bar.
+            Considered counsel for property owners across Delhi on documentation,
+            registration, title, succession and property-related matters, guided
+            by <strong>27+ years</strong> at the bar.
           </p>
 
           <ul className="hero__points hero__rise" style={{ "--i": 6 }}>
@@ -75,7 +75,7 @@ const Hero = () => {
 
           <div className="hero__actions hero__rise" style={{ "--i": 7 }}>
             <a href="#contact" className="btn btn--light">
-              Book a Consultation
+              Contact the Office
               <IconArrow width={18} height={18} />
             </a>
             <a href={`tel:${phoneA.tel}`} className="btn btn--ghost-light">

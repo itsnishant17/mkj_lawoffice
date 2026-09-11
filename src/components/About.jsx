@@ -1,13 +1,14 @@
+import { Link } from "react-router-dom";
 import "./About.css";
 import Reveal from "./Reveal.jsx";
 import { firm } from "../data/siteInfo.js";
-import { IconCheck } from "./Icons.jsx";
+import { IconCheck, IconArrow } from "./Icons.jsx";
 import { tiltMove, tiltReset } from "../hooks/tilt.js";
 
 const points = [
   "Focused on property and conveyancing law",
-  "Leasehold to freehold: DDA and L&DO",
-  "Registration, mutation, deeds and title",
+  "Documentation, registration, mutation and title",
+  "DDA and L&DO property matters",
   "Wills, succession and inheritance",
 ];
 
@@ -46,9 +47,9 @@ const About = () => {
           <p className="about__lead">
             {firm.advocate} is an advocate practising in New Delhi with a focus
             on property and conveyancing law. Over {firm.experienceYears} years
-            he has advised owners, families and investors on converting leasehold
-            DDA and L&DO properties to freehold, and on registration, deeds,
-            title and succession.
+            he has advised owners, families and investors on property
+            documentation, registration, mutation, succession and DDA and
+            L&DO matters.
           </p>
           <p className="about__lead">
             His chambers sit within the DDA Vikas Sadan premises at INA, and
@@ -64,6 +65,11 @@ const About = () => {
               </li>
             ))}
           </ul>
+
+          <Link to="/about" className="about__more">
+            More about the practice
+            <IconArrow width={16} height={16} />
+          </Link>
         </Reveal>
       </div>
     </section>

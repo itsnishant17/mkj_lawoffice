@@ -22,7 +22,7 @@ const FloatingCall = () => {
       aria-label={`Call ${firm.name} at ${phone.display}`}
     >
       <IconPhone width={22} height={22} />
-      <span className="floating-call__label">Call Now</span>
+      <span className="floating-call__label">Get in Touch</span>
     </a>
   );
 };

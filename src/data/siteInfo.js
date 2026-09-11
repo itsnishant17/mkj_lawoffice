@@ -18,8 +18,8 @@ export const firm = {
 
 export const navLinks = [
   { label: "Home", to: "/" },
-  { label: "Services", to: "/services" },
-  { label: "Process", to: "/#process" },
-  { label: "About", to: "/#about" },
-  { label: "Contact", to: "/#contact" },
+  { label: "Areas of Practice", to: "/areas-of-practice" },
+  { label: "Property Guides", to: "/property-guides" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];

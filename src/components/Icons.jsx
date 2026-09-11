@@ -154,3 +154,13 @@ export const IconHandshake = (p) => (
     <path d="M7 8v6a2 2 0 0 0 2 2l3-2 3 2a2 2 0 0 0 2-2V8" />
   </svg>
 );
+
+/* Land parcel mark — used for L&DO (Land & Development Office) matters,
+   kept visually distinct from the DDA building mark. */
+export const IconLand = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 20V9l9-6 9 6v11" />
+    <path d="M3 20h18M8 20v-7h8v7" opacity="0.6" />
+    <path d="M12 3v6" opacity="0.5" />
+  </svg>
+);

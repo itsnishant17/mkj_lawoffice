@@ -3,27 +3,32 @@ import "./ServicePages.css";
 import Seo from "../components/Seo.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
 import Reveal from "../components/Reveal.jsx";
-import { services, getService } from "../data/services.js";
+import { areasOfPractice, getArea } from "../data/areasOfPractice.js";
 import { firm } from "../data/siteInfo.js";
-import { buildServiceSeo } from "../seo/index.js";
+import { buildAreaSeo } from "../seo/index.js";
 import { IconArrow, IconPhone, IconCheck, IconClock } from "../components/Icons.jsx";
 
-const ServiceDetailPage = () => {
+const AreaDetailPage = () => {
   const { slug } = useParams();
-  const service = getService(slug);
+  const area = getArea(slug);
 
-  if (!service) return <Navigate to="/services" replace />;
+  if (!area) return <Navigate to="/areas-of-practice" replace />;
 
-  const index = services.indexOf(service);
-  const no = String(index + 1).padStart(2, "0");
-  const prev = services[(index - 1 + services.length) % services.length];
-  const next = services[(index + 1) % services.length];
-  const related = [1, 2, 3].map((k) => services[(index + k) % services.length]);
-  const { page } = service;
+  const isPillar = area.slug === "property-law";
+  /* The 8 specific clusters cycle among themselves for prev/next/related;
+     the "property-law" overview page isn't a peer, so it sits outside that
+     cycle and instead links out to all 8 from its own aside. */
+  const clusters = areasOfPractice.filter((a) => a.slug !== "property-law");
+  const index = clusters.indexOf(area);
+  const no = isPillar ? "00" : String(index + 1).padStart(2, "0");
+  const prev = !isPillar ? clusters[(index - 1 + clusters.length) % clusters.length] : null;
+  const next = !isPillar ? clusters[(index + 1) % clusters.length] : null;
+  const related = isPillar ? clusters : [1, 2, 3].map((k) => clusters[(index + k) % clusters.length]);
+  const { page } = area;
 
-  const { crumbs, ...seo } = buildServiceSeo(service);
+  const { crumbs, ...seo } = buildAreaSeo(area);
 
-  const whats = `Enquiry: ${service.title}. I would like to discuss my matter.`;
+  const whats = `Enquiry: ${area.title}. I would like to discuss my matter.`;
   const waHref = `https://wa.me/${firm.phones[0].tel.replace("+", "")}?text=${encodeURIComponent(whats)}`;
 
   return (
@@ -34,8 +39,8 @@ const ServiceDetailPage = () => {
         <div className="container page-head__grid">
           <div>
             <Breadcrumbs items={crumbs} />
-            <span className="eyebrow page-head__eyebrow">{service.tag}</span>
-            <h1 className="page-head__title">{service.title}</h1>
+            <span className="eyebrow page-head__eyebrow">{area.tag}</span>
+            <h1 className="page-head__title">{area.title}</h1>
             <p className="page-head__lead">{page.lead}</p>
           </div>
           <span className="page-head__no" aria-hidden="true">
@@ -145,11 +150,13 @@ const ServiceDetailPage = () => {
             </div>
 
             <div className="related">
-              <h2 className="related__title">Related services</h2>
+              <h2 className="related__title">
+                {isPillar ? "Explore each area" : "Related areas"}
+              </h2>
               <ul>
                 {related.map((r) => (
                   <li key={r.slug}>
-                    <Link to={`/services/${r.slug}`}>
+                    <Link to={`/areas-of-practice/${r.slug}`}>
                       {r.title}
                       <IconArrow width={15} height={15} />
                     </Link>
@@ -160,27 +167,29 @@ const ServiceDetailPage = () => {
           </aside>
         </div>
 
-        <div className="container">
-          <nav className="detail__pager" aria-label="More services">
-            <Link to={`/services/${prev.slug}`} className="detail__pager-link">
-              <span>Previous</span>
-              {prev.title}
-            </Link>
-            <Link to="/services" className="detail__pager-all">
-              All services
-            </Link>
-            <Link
-              to={`/services/${next.slug}`}
-              className="detail__pager-link detail__pager-link--next"
-            >
-              <span>Next</span>
-              {next.title}
-            </Link>
-          </nav>
-        </div>
+        {!isPillar && (
+          <div className="container">
+            <nav className="detail__pager" aria-label="More areas of practice">
+              <Link to={`/areas-of-practice/${prev.slug}`} className="detail__pager-link">
+                <span>Previous</span>
+                {prev.title}
+              </Link>
+              <Link to="/areas-of-practice" className="detail__pager-all">
+                All areas of practice
+              </Link>
+              <Link
+                to={`/areas-of-practice/${next.slug}`}
+                className="detail__pager-link detail__pager-link--next"
+              >
+                <span>Next</span>
+                {next.title}
+              </Link>
+            </nav>
+          </div>
+        )}
       </div>
     </>
   );
 };
 
-export default ServiceDetailPage;
+export default AreaDetailPage;

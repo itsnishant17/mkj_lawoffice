@@ -40,22 +40,25 @@
   border-color: var(--gold-deep);
 }
 
+/* ---------- Property Problems grid (9 cards) ---------- */
 .process__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
   gap: 0;
   margin-top: 60px;
   border-top: 1px solid var(--border-strong);
 }
 
-.process__step {
-  position: relative;
-  padding: 30px 26px 10px 0;
-  border-right: 1px solid var(--border);
+.problems__grid {
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.process__step:last-child {
-  border-right: none;
+.process__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 26px 0 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 /* gold marker at the top rule of each step */
@@ -67,6 +70,14 @@
   width: 40px;
   height: 2px;
   background: var(--gold);
+}
+
+.problems__grid .process__step:nth-child(3n) {
+  border-right: none;
+}
+
+.problems__grid .process__step:nth-child(n + 7) {
+  border-bottom: none;
 }
 
 .process__no {
@@ -88,6 +99,25 @@
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.62;
+  flex-grow: 1;
+}
+
+.problems__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding-bottom: 22px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  transition: gap 0.2s ease;
+}
+
+.problems__link:hover {
+  gap: 11px;
 }
 
 .process__cta {
@@ -110,16 +140,20 @@
 }
 
 @media (max-width: 1024px) {
-  .process__grid {
+  .problems__grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .process__step:nth-child(2) {
+  .problems__grid .process__step:nth-child(3n) {
+    border-right: 1px solid var(--border);
+  }
+  .problems__grid .process__step:nth-child(2n) {
     border-right: none;
   }
-  .process__step:nth-child(1),
-  .process__step:nth-child(2) {
+  .problems__grid .process__step:nth-child(n + 7) {
     border-bottom: 1px solid var(--border);
-    padding-bottom: 30px;
+  }
+  .problems__grid .process__step:nth-child(9) {
+    border-bottom: none;
   }
 }
 
@@ -131,15 +165,14 @@
 }
 
 @media (max-width: 560px) {
-  .process__grid {
+  .problems__grid {
     grid-template-columns: 1fr;
   }
-  .process__step {
+  .problems__grid .process__step {
     border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 26px;
+    padding-bottom: 4px;
   }
-  .process__step:last-child {
+  .problems__grid .process__step:nth-child(9) {
     border-bottom: none;
   }
 }

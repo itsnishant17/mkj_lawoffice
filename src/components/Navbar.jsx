@@ -51,7 +51,7 @@ const Navbar = () => {
             className={`btn ${scrolled ? "btn--ink" : "btn--light"} navbar__cta`}
           >
             <IconPhone width={18} height={18} />
-            <span>Call Now</span>
+            <span>{primaryPhone.display}</span>
           </a>
         </div>
 
